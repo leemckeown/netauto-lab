@@ -1,0 +1,14 @@
+---
+- name: Show version on IOS XE
+  hosts: switches
+  gather_facts: false
+  tasks:
+    - name: Run show version
+      cisco.ios.ios_command:
+        commands:
+          - show version
+      register: ver
+
+    - name: Print the first lines
+      ansible.builtin.debug:
+        var: ver.stdout_lines[0][:5]
